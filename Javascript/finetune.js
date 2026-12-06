@@ -76,3 +76,11 @@ function filterTutors(subject, btnElement) {
             }
         });
     };
+
+
+
+
+    // Confirm before deleting a tutor profile on manage_profile.php
+function confirmDelete() {
+    return confirm('Are you sure you want to delete this tutor profile? This action cannot be undone.');
+}

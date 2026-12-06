@@ -26,23 +26,25 @@ CREATE TABLE IF NOT EXISTS `tutor_profiles` (
   `teacher_name` varchar(100) NOT NULL,
   `contact_email` varchar(100) NOT NULL,
   `subject` enum('Mathematics','Physics','Chemistry','Biology') NOT NULL,
+  `location` varchar(150) NOT NULL,
   `class_duration` varchar(50) NOT NULL,
   `hourly_rate` decimal(10,2) NOT NULL,
   `date_range` varchar(100) NOT NULL,
   `available_days` varchar(100) NOT NULL,
   `class_time` varchar(100) NOT NULL,
-  `teaching_mode` enum('Online','In-Person','Online & In-Person') NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 AUTO_INCREMENT=1;
 
 -- --------------------------------------------------------
--- 3. Table structure for `messages` (Stores Student Messages)
+-- 3. Table structure for `messages` (Stores Student Requests)
 -- --------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `messages` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `tutor_profile_id` int(11) NOT NULL,
   `tutor_name` varchar(100) NOT NULL,
   `student_name` varchar(100) NOT NULL,
+  `student_school` varchar(150) NOT NULL,
+  `parent_contact` varchar(100) NOT NULL,
   `student_email` varchar(100) NOT NULL,
   `message_text` text NOT NULL,
   `sent_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,

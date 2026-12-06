@@ -2,13 +2,11 @@
 session_start();
 require_once "Configuration/config.php";
 
-// Security Gate: Must be logged in
 if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
     header("location: index.php");
     exit;
 }
 
-// Role Check: Only teachers can create profiles
 if ($_SESSION["role"] !== "teacher") {
     header("location: tutors.php");
     exit;
@@ -17,27 +15,26 @@ if ($_SESSION["role"] !== "teacher") {
 $error_msg = "";
 $success_msg = "";
 
-// Handle Profile Form Submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user_id = $_SESSION["id"];
     $teacher_name = trim($_POST["teacher_name"]);
     $contact_email = trim($_POST["contact_email"]);
     $subject = $_POST["subject"];
+    $location = trim($_POST["location"]);
     $class_duration = trim($_POST["class_duration"]);
     $hourly_rate = trim($_POST["hourly_rate"]);
     $date_range = trim($_POST["date_range"]);
     $available_days = trim($_POST["available_days"]);
     $class_time = trim($_POST["class_time"]);
-    $teaching_mode = $_POST["teaching_mode"];
 
-    if (empty($teacher_name) || empty($contact_email) || empty($subject) || empty($class_duration) || empty($hourly_rate) || empty($date_range) || empty($available_days) || empty($class_time) || empty($teaching_mode)) {
+    if (empty($teacher_name) || empty($contact_email) || empty($subject) || empty($location) || empty($class_duration) || empty($hourly_rate) || empty($date_range) || empty($available_days) || empty($class_time)) {
         $error_msg = "Please fill in all profile fields.";
     } elseif (!is_numeric($hourly_rate) || $hourly_rate <= 0) {
         $error_msg = "Please enter a valid hourly rate.";
     } else {
-        $sql = "INSERT INTO tutor_profiles (user_id, teacher_name, contact_email, subject, class_duration, hourly_rate, date_range, available_days, class_time, teaching_mode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO tutor_profiles (user_id, teacher_name, contact_email, subject, location, class_duration, hourly_rate, date_range, available_days, class_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         if ($stmt = mysqli_prepare($link, $sql)) {
-            mysqli_stmt_bind_param($stmt, "issssdssss", $user_id, $teacher_name, $contact_email, $subject, $class_duration, $hourly_rate, $date_range, $available_days, $class_time, $teaching_mode);
+            mysqli_stmt_bind_param($stmt, "isssssdsss", $user_id, $teacher_name, $contact_email, $subject, $location, $class_duration, $hourly_rate, $date_range, $available_days, $class_time);
 
             if (mysqli_stmt_execute($stmt)) {
                 $success_msg = "Your tutor profile has been published! Students can now view and contact you.";
@@ -79,13 +76,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
 
     <div class="form-box">
-        <?php if (!empty($error_msg)): ?>
+        <?php if (!empty($error_msg)) { ?>
             <div class="alert alert-error"><?php echo htmlspecialchars($error_msg); ?></div>
-        <?php endif; ?>
+        <?php } ?>
 
-        <?php if (!empty($success_msg)): ?>
+        <?php if (!empty($success_msg)) { ?>
             <div class="alert alert-success"><?php echo htmlspecialchars($success_msg); ?></div>
-        <?php endif; ?>
+        <?php } ?>
 
         <form id="profileForm" action="create_profile.php" method="POST">
             <div class="form-group">
@@ -110,12 +107,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
 
             <div class="form-group">
-                <label for="teaching_mode">Session Mode</label>
-                <select id="teaching_mode" name="teaching_mode" required>
-                    <option value="Online">Online (Zoom / Google Meet)</option>
-                    <option value="In-Person">In-Person</option>
-                    <option value="Online & In-Person">Both (Online &amp; In-Person)</option>
-                </select>
+                <label for="location">Location / Platform</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Zoom, SAASS 5J, or St. George's Library" required>
             </div>
 
             <div class="form-group">
@@ -124,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
 
             <div class="form-group">
-                <label for="hourly_rate">Hourly Rate ($ per hour)</label>
+                <label for="hourly_rate">Hourly Rate (&#36; per hour)</label>
                 <input type="text" inputmode="decimal" id="hourly_rate" name="hourly_rate" placeholder="e.g. 25.00" required>
             </div>
 
@@ -135,12 +128,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <div class="form-group">
                 <label for="available_days">Days During the Week</label>
-                <input type="text" id="available_days" name="available_days" placeholder="e.g. Mondays, Wednesdays & Fridays" required>
+                <input type="text" id="available_days" name="available_days" placeholder="e.g. Mon &amp; Fri" required>
             </div>
 
             <div class="form-group">
                 <label for="class_time">Preferred Time Window</label>
-                <input type="text" id="class_time" name="class_time" placeholder="e.g. 4:00 PM - 7:00 PM" required>
+                <input type="text" id="class_time" name="class_time" placeholder="e.g. 3:30pm - 5:30pm" required>
             </div>
 
             <button type="submit" class="btn btn-full">Publish Profile</button>
