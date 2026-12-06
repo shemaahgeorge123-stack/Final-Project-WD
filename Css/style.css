@@ -1,6 +1,4 @@
-/* =========================================================
-   FineTune - Global Base & Page 1 (Login/Sign-Up) Styles
-   ========================================================= */
+/*    General color palette and base styles for the application. */
 
 :root {
     --bg-black: #090d16;
@@ -216,4 +214,57 @@ body {
     .form-box {
         padding: 20px;
     }
+}
+
+
+
+
+
+
+/* Tutor Directory Grid & Cards For Page 2 */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-gray);
+    border-radius: 10px;
+    padding: 24px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-blue);
+}
+
+.badge {
+    display: inline-block;
+    background-color: rgba(59, 130, 246, 0.15);
+    color: var(--accent-blue);
+    border: 1px solid var(--accent-blue);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.card-detail {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.card-detail strong {
+    color: var(--text-white);
 }

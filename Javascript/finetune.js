@@ -39,3 +39,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+// Filter Tutor Cards by STEM Subject on tutors.php
+function filterTutors(subject, btnElement) {
+    const cards = document.querySelectorAll('.tutor-card');
+    const buttons = document.querySelectorAll('.filter-btn');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+    if (btnElement) {
+        btnElement.classList.add('active');
+    }
+
+    cards.forEach(card => {
+        const cardSubject = card.getAttribute('data-subject');
+        if (subject === 'All' || cardSubject === subject) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
