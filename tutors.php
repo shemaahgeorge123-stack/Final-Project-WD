@@ -8,7 +8,7 @@ if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
     exit;
 }
 
-// Fetch all published tutor profiles from the database (newest first)
+// Fetch all published tutor profiles from the database
 $sql = "SELECT * FROM tutor_profiles ORDER BY id DESC";
 $result = mysqli_query($link, $sql);
 ?>
@@ -57,11 +57,13 @@ $result = mysqli_query($link, $sql);
         <?php if ($result && mysqli_num_rows($result) > 0): ?>
             <?php while ($row = mysqli_fetch_assoc($result)): ?>
                 <div class="card tutor-card" data-subject="<?php echo htmlspecialchars($row['subject']); ?>">
-                    <span class="badge"><?php echo htmlspecialchars($row['subject']); ?></span>
+                    <span class="badge"><?php echo htmlspecialchars($row['subject']); ?> • <?php echo htmlspecialchars($row['teaching_mode'] ?? 'Online'); ?></span>
                     <h3><?php echo htmlspecialchars($row['teacher_name']); ?></h3>
                     <p class="card-detail"><strong>Duration:</strong> <?php echo htmlspecialchars($row['class_duration']); ?></p>
                     <p class="card-detail"><strong>Rate:</strong> $<?php echo number_format($row['hourly_rate'], 2); ?> / hr</p>
-                    <p class="card-detail"><strong>Availability:</strong> <?php echo htmlspecialchars($row['date_range']); ?></p>
+                    <p class="card-detail"><strong>Dates:</strong> <?php echo htmlspecialchars($row['date_range']); ?></p>
+                    <p class="card-detail"><strong>Days:</strong> <?php echo htmlspecialchars($row['available_days'] ?? 'Flexible'); ?></p>
+                    <p class="card-detail"><strong>Time:</strong> <?php echo htmlspecialchars($row['class_time'] ?? 'Flexible'); ?></p>
                     <br>
                     <a href="profile_details.php?id=<?php echo $row['id']; ?>" class="btn btn-full">View &amp; Contact</a>
                 </div>

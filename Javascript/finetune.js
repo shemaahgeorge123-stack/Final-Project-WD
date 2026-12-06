@@ -58,3 +58,21 @@ function filterTutors(subject, btnElement) {
         }
     });
 }
+
+
+
+
+
+
+  // Hourly rate check (must be a valid number greater than 0)
+    const profileForm = document.getElementById('profileForm');
+    if (profileForm) {
+        profileForm.addEventListener('submit', function (e) {
+            const rateInput = document.getElementById('hourly_rate').value.trim();
+            const rate = Number(rateInput);
+            if (rateInput === '' || isNaN(rate) || rate <= 0) {
+                e.preventDefault();
+                alert('Please type a valid hourly rate greater than $0 (numbers only).');
+            }
+        });
+    };

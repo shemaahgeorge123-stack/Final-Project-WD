@@ -1,8 +1,8 @@
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET time_zone = "+00:00";
 
-CREATE DATABASE IF NOT EXISTS `finetune_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `finetune_db`;
+CREATE DATABASE IF NOT EXISTS `finetune` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `finetune`;
 
 -- --------------------------------------------------------
 -- 1. Table structure for `users` (Stores Sign-Ups)
@@ -29,6 +29,9 @@ CREATE TABLE IF NOT EXISTS `tutor_profiles` (
   `class_duration` varchar(50) NOT NULL,
   `hourly_rate` decimal(10,2) NOT NULL,
   `date_range` varchar(100) NOT NULL,
+  `available_days` varchar(100) NOT NULL,
+  `class_time` varchar(100) NOT NULL,
+  `teaching_mode` enum('Online','In-Person','Online & In-Person') NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 AUTO_INCREMENT=1;
 
