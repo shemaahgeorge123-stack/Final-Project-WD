@@ -1,0 +1,41 @@
+/* =========================================================
+   FineTune - Page 1 (Login & Sign-Up) Interactivity
+   ========================================================= */
+
+// Toggle between Login and Sign-Up forms on index.php
+function showAuthForm(formType) {
+    const loginBox = document.getElementById('login-box');
+    const signupBox = document.getElementById('signup-box');
+    const loginTab = document.getElementById('tab-login');
+    const signupTab = document.getElementById('tab-signup');
+
+    if (formType === 'login') {
+        loginBox.style.display = 'block';
+        signupBox.style.display = 'none';
+        loginTab.classList.add('active');
+        signupTab.classList.remove('active');
+    } else {
+        loginBox.style.display = 'none';
+        signupBox.style.display = 'block';
+        signupTab.classList.add('active');
+        loginTab.classList.remove('active');
+    }
+}
+
+// Validate Sign-Up password length before submitting to PHP
+document.addEventListener('DOMContentLoaded', () => {
+    const signupForm = document.getElementById('signupForm');
+    if (signupForm) {
+        signupForm.addEventListener('submit', function (e) {
+            const password = document.getElementById('signup_password').value;
+            if (password.length < 6) {
+                e.preventDefault();
+                alert('Password must be at least 6 characters long.');
+            }
+        });
+    }
+});
+
+
+
+
