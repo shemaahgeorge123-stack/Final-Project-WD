@@ -61,6 +61,17 @@ Final-Project-WD/
 
 ---
 
+## Challenges, Troubleshooting & Iterative Improvements
+During development and testing there were a few usability, database, and UI issues that i ran into and had to fix:
+
+* **Schedule & Location Transparency:** The fist set of tutor cards lacked specific days of the week, preferred time windows, and physical/online locations. The `tutor_profiles` table and forms were altered (`ALTER TABLE`) to include `location`, `available_days`, and `class_time` so students know exact logistics upfront.
+
+* **Tutor Visibility of Student Requests:** At first for this problem, student enrollment info was just stored in the `messages` database table without a way for tutors to see it. A SQL `JOIN` query was added to `manage_profile.php` so logged-in tutors see incoming student requests directly.
+
+* **Role-Based Action Controls:** Tutors logged in could have seen the *"View & Contact"* button option but that was just meant for people who are students. Conditional PHP session checks (`$_SESSION["role"] === "student"`) were added to restrict contact actions strictly to student accounts.
+
+* **Cloud Database Synchronization:** Configured `Configuration/config.php` and `Dockerfile` to transition smoothly from local XAMPP (`localhost`) to Aiven Cloud MySQL and Render HTTPS hosting.
+
 ## Technologies Used
 * **Front-End:** HTML5, CSS3 (Flexbox, CSS Grid, Media Queries), Vanilla JavaScript
 * **Back-End:** PHP 8.2 (Sessions, Prepared Statements, Password Hashing)
