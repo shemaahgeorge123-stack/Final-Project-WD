@@ -1,6 +1,4 @@
-/* =========================================================
-   FineTune - Page 1 (Login & Sign-Up) Interactivity
-   ========================================================= */
+// Page 1 (Login & Sign up)
 
 // Toggle between Login and Sign-Up forms on index.php
 function showAuthForm(formType) {

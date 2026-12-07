@@ -162,10 +162,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <option value="teacher">Teacher / Tutor (Publishing a Profile)</option>
                     </select>
                 </div>
-                <div class="form-group">
+     <div class="form-group">
                     <label for="full_name">Full Name</label>
                     <input type="text" id="full_name" name="full_name" placeholder="e.g. Jordan Smith" required>
-                </div>
+            </div>
                 <div class="form-group">
                     <label for="signup_email">Email Address</label>
                     <input type="email" id="signup_email" name="email" placeholder="you@example.com" required>

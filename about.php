@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <p>Empowering Form 5 secondary school students across Grenada to excel in STEM.</p>
     </div>
 
-    <!-- WHO, WHAT, WHY CARDS -->
+    <!-- WHO, WHAT, WHY -->
     <div class="grid-container" style="margin-bottom: 40px;">
         <div class="card">
             <span class="badge">Our Team</span>
@@ -119,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
     </div>
 
-    <!-- EXTERNAL STEM RESOURCES + CONTACT ADMINISTRATOR -->
+    <!--helpful links and the contacting administrator -->
     <div class="grid-container">
         <div class="card">
             <h3>Helpful STEM Study Links</h3>
